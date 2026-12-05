@@ -1,9 +1,9 @@
 <section class="login" id="login" hidden>
     <div class="card">
       <h2>أهلاً بيك في لبنة</h2>
-      <p class="s" style="margin:0">ادخل بالإيميل وكلمة السر. أول مرة هتدخل بكلمة السر المؤقتة اللي المدير اداهالك، وبعدها هتختار كلمة سر بتاعتك.</p>
+      <p class="s" style="margin:0">ادخل باسم الدخول (أو الإيميل) وكلمة السر. أول مرة هتدخل بكلمة السر المؤقتة اللي المدير اداهالك، وبعدها هتختار كلمة سر بتاعتك.</p>
       <form id="lgForm" novalidate>
-        <label for="lgEmail">الإيميل</label><input id="lgEmail" type="email" dir="ltr" autocomplete="username" inputmode="email">
+        <label for="lgEmail">اسم الدخول أو الإيميل</label><input id="lgEmail" type="text" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ahmed">
         <label for="lgPass">كلمة السر</label><input id="lgPass" type="password" dir="ltr" autocomplete="current-password">
         <div class="err" id="lgErr" role="alert"></div>
         <button class="btn" id="lgBtn" type="submit">دخول</button>

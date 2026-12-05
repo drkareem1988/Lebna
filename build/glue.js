@@ -137,17 +137,19 @@ const LB=(()=>{
   (async()=>{try{toast("بيجهز الملف…");const out=[];for(const P of DB.projects){const m=meta.get(P);if(m)out.push(await rpc("lebna_export",{p_id:m.id}))}
    dl(`lebna-${today()}.json`,{app:"لبنة",exported:nowTs(),by:S.user.email,projects:out});toast("اتنزل ملف بكل البيانات ✓ احفظه في مكان آمن")}catch(e){toast(msg(e))}})()},true);
  /* ---- حسابات دخول الشركاء (المدير) ---- */
+ /* اسم دخول من غير إيميل: ahmed = ahmed@lebna.app */
+ const UD="@lebna.app",toEm=x=>{x=x.trim();return x.includes("@")?x:x.toLowerCase()+UD},unm=e=>(e||"").toLowerCase().endsWith(UD)?e.slice(0,-UD.length):(e||"");
  const tmpPw=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789";return Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>a[b%a.length]).join("")};
  function acctBox(){const el=$("#acctBox");if(!el)return;const P=pr(),m=P&&meta.get(P);if(!m||m.role!=="mgr"){el.innerHTML="";el.hidden=true;return}el.hidden=false;
   const L=S.members[m.id];if(!L){el.innerHTML='<h3>دخول الشركاء على التطبيق</h3><p class="s">بيحمّل…</p>';if(!S.mload){S.mload=1;rpc("lebna_members",{p_id:m.id}).then(r=>{S.members[m.id]=r||[]}).catch(e=>{S.members[m.id]=[];toast(msg(e))}).finally(()=>{S.mload=0;acctBox()})}return}
   const rows=L.filter(x=>x.role==="view");
   el.innerHTML=`<h3>دخول الشركاء على التطبيق</h3><p class="s" style="margin:2px 0 6px">كل شريك بيدخل بحسابه ويشوف المشروع، ويأكد السلف ويوافق على التوزيعات. عشان تضيف شريك:</p>
-  <ol class="s steps"><li>في Supabase افتح <bdi dir="ltr">Authentication › Users › Add user › Create new user</bdi></li><li>اكتب إيميله وكلمة سر مؤقتة، وعلّم على <bdi dir="ltr">Auto Confirm User</bdi></li><li>دوس "+ ربط حساب شريك" هنا، وابعتله الإيميل وكلمة السر المؤقتة. أول ما يدخل هيختار كلمة سر بتاعته</li></ol>
-  ${rows.length?`<div class="list">${rows.map(x=>`<div class="it"><div><div class="t">${esc(pName(P,x.partner_id))}</div><div class="s"><bdi dir="ltr">${esc(x.email)}</bdi></div></div><div class="btns" style="margin:0"><button class="lnk" data-tmppw="${esc(x.user_id)}">كلمة سر مؤقتة</button><button class="lnk del" data-unlink="${esc(x.user_id)}">شيل الدخول</button></div></div>`).join("")}</div>`:'<p class="s">لسه مفيش شريك مربوط بحساب.</p>'}
+  <ol class="s steps"><li>في Supabase افتح <bdi dir="ltr">Authentication › Users › Add user › Create new user</bdi></li><li>في خانة الإيميل اكتب اسم دخول بالإنجليزي وبعده <bdi dir="ltr">@lebna.app</bdi>، زي <bdi dir="ltr">ahmed@lebna.app</bdi>. اكتب كلمة سر مؤقتة، وعلّم على <bdi dir="ltr">Auto Confirm User</bdi></li><li>دوس "+ ربط حساب شريك" هنا، وابعتله اسم الدخول (<bdi dir="ltr">ahmed</bdi> بس) وكلمة السر المؤقتة. أول ما يدخل هيختار كلمة سر بتاعته</li></ol>
+  ${rows.length?`<div class="list">${rows.map(x=>`<div class="it"><div><div class="t">${esc(pName(P,x.partner_id))}</div><div class="s"><bdi dir="ltr">${esc(unm(x.email))}</bdi></div></div><div class="btns" style="margin:0"><button class="lnk" data-tmppw="${esc(x.user_id)}">كلمة سر مؤقتة</button><button class="lnk del" data-unlink="${esc(x.user_id)}">شيل الدخول</button></div></div>`).join("")}</div>`:'<p class="s">لسه مفيش شريك مربوط بحساب.</p>'}
   <button class="btn ghost" id="linkAcc" style="margin-top:8px">+ ربط حساب شريك</button>`}
  document.addEventListener("click",ev=>{const P=pr(),m=P&&meta.get(P);
   if(ev.target.closest("#linkAcc")){if(!m||m.role!=="mgr")return;const taken=new Set((S.members[m.id]||[]).map(x=>x.partner_id)),opts=P.partners.filter(p=>!p.m&&!taken.has(p.id));if(!opts.length){toast("كل الشركاء مربوطين بحسابات");return}
-   form("ربط حساب شريك",`<label for="g1">إيميل الشريك (زي ما عملته في Supabase)</label><input id="g1" type="email" dir="ltr" autocomplete="off" placeholder="name@gmail.com"><label for="g2">الشريك</label><select id="g2">${opts.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}</option>`).join("")}</select><div class="hint">راجع الاسم والإيميل كويس: الشريك ده هيقدر يوافق على التوزيعات باسمه.</div>`,()=>{const em=$("#g1").value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return bad("g1","اكتب إيميل صحيح");const pid=$("#g2").value;
+   form("ربط حساب شريك",`<label for="g1">اسم دخول الشريك (أو إيميله)</label><input id="g1" type="text" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ahmed"><label for="g2">الشريك</label><select id="g2">${opts.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}</option>`).join("")}</select><div class="hint">راجع الاسم واسم الدخول كويس: الشريك ده هيقدر يوافق على التوزيعات باسمه.</div>`,()=>{const raw=$("#g1").value.trim();if(!raw.includes("@")&&!/^[A-Za-z0-9._-]{2,}$/.test(raw))return bad("g1","اسم الدخول بالحروف الإنجليزي والأرقام بس، من غير مسافات");const em=toEm(raw);if(!/^\S+@\S+\.\S+$/.test(em))return bad("g1","اكتب اسم دخول أو إيميل صحيح");const pid=$("#g2").value;
     rpc("lebna_link",{p_id:m.id,p_email:em,p_partner:pid}).then(()=>{$("#sForm").classList.remove("on");delete S.members[m.id];toast(`اتربط ${pName(P,pid)} ✓ يقدر يدخل دلوقتي`);acctBox()}).catch(e=>bad(code(e)==="LEBNA_NO_PARTNER"?"g2":"g1",msg(e)));return false},"ربط");return}
   const tp=ev.target.closest("[data-tmppw]");if(tp){if(!m||m.role!=="mgr")return;const uid=tp.dataset.tmppw,row=(S.members[m.id]||[]).find(x=>x.user_id===uid),pw=tmpPw();
    form("كلمة سر مؤقتة لـ"+pName(P,row?.partner_id),`<p style="margin:0">لو ${esc(pName(P,row?.partner_id))} نسي كلمة السر. هتتغير لـ:</p><p style="font-size:22px;font-weight:700;margin:10px 0" dir="ltr">${pw}</p><p class="s">ابعتهاله، وأول ما يدخل بيها هيختار كلمة سر جديدة. ده بيتسجل في سجل السيرفر.</p>`,()=>{rpc("lebna_reset_password",{p_id:m.id,p_user:uid,p_temp:pw}).then(()=>{$("#sForm").classList.remove("on");toast("اتغيرت ✓ ابعتهاله دلوقتي: "+pw)}).catch(e=>toast(msg(e)));return false},"غيّرها");return}
@@ -155,10 +157,10 @@ const LB=(()=>{
  /* ---- الدخول وكلمة السر ---- */
  function showLogin(err){document.body.classList.add("noauth");$("#pwBox").hidden=true;$("#login").hidden=false;$("#lgErr").textContent=err||"";setTimeout(()=>$("#lgEmail")?.focus(),50)}
  function showPw(first){document.body.classList.add("noauth");$("#login").hidden=true;$("#pwBox").hidden=false;$("#pwTitle").textContent=first?"اختار كلمة سر بتاعتك":"غيّر كلمة السر";$("#pwCancel").hidden=!!first;$("#pwErr").textContent="";setTimeout(()=>$("#pwNew")?.focus(),50)}
- $("#lgForm").onsubmit=async ev=>{ev.preventDefault();const em=$("#lgEmail").value.trim(),pw=$("#lgPass").value;if(!em||!pw){$("#lgErr").textContent="اكتب الإيميل وكلمة السر";return}
+ $("#lgForm").onsubmit=async ev=>{ev.preventDefault();const em=toEm($("#lgEmail").value),pw=$("#lgPass").value;if(!$("#lgEmail").value.trim()||!pw){$("#lgErr").textContent="اكتب اسم الدخول وكلمة السر";return}
   const b=$("#lgBtn");b.disabled=true;b.textContent="بيدخل…";$("#lgErr").textContent="";
   try{const{data,error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error)throw error;S.user=data.user;await afterAuth()}
-  catch(e){$("#lgErr").textContent=/Invalid login/i.test(e.message)?"الإيميل أو كلمة السر غلط":(code(e)==="NET"?"مفيش نت":"ما عرفناش ندخل: "+e.message)}
+  catch(e){$("#lgErr").textContent=/Invalid login/i.test(e.message)?"اسم الدخول أو كلمة السر غلط":(code(e)==="NET"?"مفيش نت":"ما عرفناش ندخل: "+e.message)}
   finally{b.disabled=false;b.textContent="دخول"}};
  $("#pwForm").onsubmit=async ev=>{ev.preventDefault();const a=$("#pwNew").value,b=$("#pwNew2").value;if(a.length<8){$("#pwErr").textContent="كلمة السر لازم 8 حروف أو أكتر";return}if(a!==b){$("#pwErr").textContent="الكلمتين مش زي بعض";return}
   const bt=$("#pwBtn");bt.disabled=true;try{const{data,error}=await SB.auth.updateUser({password:a,data:{pw_set:true}});if(error)throw error;S.user=data.user;$("#pwNew").value=$("#pwNew2").value="";toast("اتغيرت كلمة السر ✓");await afterAuth(true)}
@@ -167,7 +169,7 @@ const LB=(()=>{
  $("#pwLink").onclick=()=>showPw(false);
  $("#outBtn").onclick=async()=>{if(dirty()&&navigator.onLine){toast("استنى لحد ما يتحفظ");sync();return}await SB.auth.signOut();localStorage.removeItem("lebna.cur");location.reload()};
  async function afterAuth(skipPw){if(!skipPw&&S.user&&!S.user.user_metadata?.pw_set){showPw(true);return}if(S.loaded){$("#pwBox").hidden=true;document.body.classList.remove("noauth");return}await start()}
- async function start(){document.body.classList.remove("noauth");$("#login").hidden=true;$("#pwBox").hidden=true;$("#uMail").textContent=S.user.email||"";
+ async function start(){document.body.classList.remove("noauth");$("#login").hidden=true;$("#pwBox").hidden=true;$("#uMail").textContent=unm(S.user.email);
   try{await load()}catch(e){
    if(code(e)==="NET"){const c=localStorage.getItem(cacheK());if(c){useData(JSON.parse(c));S.offline=true;status("off");toast("مفيش نت: بتشوف آخر نسخة اتحملت، واللي هتسجله هيتبعت لما النت يرجع")}else{showLogin("مفيش نت. أول مرة لازم يبقى فيه نت");return}}
    else{showLogin(msg(e));return}}
