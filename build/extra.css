@@ -1,0 +1,14 @@
+/* ===== لبنة: إضافات التطبيق الحقيقي ===== */
+.demo.acct{gap:12px}
+.sst{font-size:13px;color:var(--mut)}
+.sst.ok{color:var(--ok)}.sst.off,.sst.err{color:var(--bad);font-weight:600}.sst.save,.sst.load{color:var(--blue)}
+body.noauth .demo,body.noauth main,body.noauth nav,body.noauth .fab,body.noauth #aiBtn,body.noauth #backP{display:none!important}
+.login{max-width:400px;margin:32px auto;padding:0 16px}
+.login .card{padding:24px}
+.login h2{margin:0 0 4px;font-size:22px}
+.login label{display:block;margin:14px 0 6px;font-weight:500}
+.login input{width:100%;box-sizing:border-box}
+.login .err{color:var(--bad);min-height:22px;margin-top:10px;font-size:14px}
+.login .btn{width:100%;margin-top:14px}
+.emptyMsg{max-width:440px;margin:40px auto;padding:0 16px;text-align:center}
+#acctBox .it{display:flex;justify-content:space-between;align-items:center;gap:10px}

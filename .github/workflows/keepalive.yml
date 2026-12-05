@@ -1,0 +1,15 @@
+name: keepalive
+# Supabase المجاني بيوقف المشروع لو مفيش استخدام أسبوع. ده بيكلم السيرفر كل 3 أيام.
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping
+        run: |
+          curl -sS -X POST "https://tbgnkwcyejqsjdagvjuh.supabase.co/rest/v1/rpc/lebna_ping" \
+            -H "apikey: sb_publishable_Wxk0-6EaJ7qyEQE0tONNCg_IipTg3y9" \
+            -H "Content-Type: application/json" -d '{}' || true
