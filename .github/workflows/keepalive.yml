@@ -10,6 +10,10 @@ jobs:
     steps:
       - name: ping
         run: |
-          curl -sS -X POST "https://tbgnkwcyejqsjdagvjuh.supabase.co/rest/v1/rpc/lebna_ping" \
-            -H "apikey: sb_publishable_Wxk0-6EaJ7qyEQE0tONNCg_IipTg3y9" \
-            -H "Content-Type: application/json" -d '{}' || true
+          for i in 1 2 3; do
+            r=$(curl -sS -X POST "https://tbgnkwcyejqsjdagvjuh.supabase.co/rest/v1/rpc/lebna_ping" \
+              -H "apikey: sb_publishable_Wxk0-6EaJ7qyEQE0tONNCg_IipTg3y9" \
+              -H "Content-Type: application/json" -d '{}') && echo "$r" | grep -q ok && exit 0
+            echo "try $i: $r"; sleep 30
+          done
+          echo "السيرفر مش بيرد. افتح Supabase واتأكد إن المشروع مش متوقف (Paused)"; exit 1

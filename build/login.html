@@ -1,14 +1,27 @@
 <section class="login" id="login" hidden>
     <div class="card">
       <h2>أهلاً بيك في لبنة</h2>
-      <p class="s" style="margin:0">ادخل بالإيميل وكلمة السر اللي المدير عملهملك.</p>
+      <p class="s" style="margin:0">ادخل بالإيميل وكلمة السر. أول مرة هتدخل بكلمة السر المؤقتة اللي المدير اداهالك، وبعدها هتختار كلمة سر بتاعتك.</p>
       <form id="lgForm" novalidate>
         <label for="lgEmail">الإيميل</label><input id="lgEmail" type="email" dir="ltr" autocomplete="username" inputmode="email">
         <label for="lgPass">كلمة السر</label><input id="lgPass" type="password" dir="ltr" autocomplete="current-password">
         <div class="err" id="lgErr" role="alert"></div>
         <button class="btn" id="lgBtn" type="submit">دخول</button>
       </form>
-      <p class="s" style="margin:14px 0 0;font-size:13px">نسيت كلمة السر؟ كلّم المدير يغيرهالك.</p>
+      <p class="s" style="margin:14px 0 0;font-size:13px">نسيت كلمة السر؟ المدير يقدر يعملك كلمة سر مؤقتة جديدة من صفحة الشركاء.</p>
     </div>
   </section>
-  <div class="emptyMsg card" id="emptyMsg" hidden><h3>حسابك لسه مش مربوط بأي مشروع</h3><p class="s">كلّم المدير يربط حسابك بالمشروع من صفحة الشركاء، وبعدين افتح التطبيق تاني.</p><button class="btn ghost" onclick="location.reload()">جرب تاني</button></div>
+  <section class="login" id="pwBox" hidden>
+    <div class="card">
+      <h2 id="pwTitle">اختار كلمة سر بتاعتك</h2>
+      <p class="s" style="margin:0">8 حروف أو أكتر. محدش غيرك هيعرفها، ولا المدير.</p>
+      <form id="pwForm" novalidate>
+        <label for="pwNew">كلمة السر الجديدة</label><input id="pwNew" type="password" dir="ltr" autocomplete="new-password">
+        <label for="pwNew2">اكتبها تاني</label><input id="pwNew2" type="password" dir="ltr" autocomplete="new-password">
+        <div class="err" id="pwErr" role="alert"></div>
+        <button class="btn" id="pwBtn" type="submit">حفظ</button>
+        <button class="btn ghost" id="pwCancel" type="button" hidden>رجوع</button>
+      </form>
+    </div>
+  </section>
+  <div class="emptyMsg" id="emptyMsg" hidden><div class="card"><h3>حسابك لسه مش مربوط بأي مشروع</h3><p class="s">كلّم المدير يربط حسابك بالمشروع من صفحة الشركاء، وبعدين افتح التطبيق تاني.</p><div class="btns"><button class="btn ghost" onclick="location.reload()">جرب تاني</button><button class="btn ghost" onclick="document.getElementById('outBtn').click()">خروج</button></div></div></div>

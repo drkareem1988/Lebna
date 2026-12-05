@@ -1,8 +1,10 @@
 /* ===== لبنة: إضافات التطبيق الحقيقي ===== */
 .demo.acct{gap:12px}
-.sst{font-size:13px;color:var(--mut)}
+.sst{font-size:13px;color:var(--mut);white-space:nowrap}
 .sst.ok{color:var(--ok)}.sst.off,.sst.err{color:var(--bad);font-weight:600}.sst.save,.sst.load{color:var(--blue)}
-body.noauth .demo,body.noauth main,body.noauth nav,body.noauth .fab,body.noauth #aiBtn,body.noauth #backP{display:none!important}
+body.noauth .demo,body.noauth main,body.noauth nav,body.noauth .fab,body.noauth #aiBtn,body.noauth #backP,
+body.empty main,body.empty nav,body.empty .fab,body.empty #aiBtn,body.empty #backP,body.empty #thBtn,body.empty #pwLink{display:none!important}
+body.noauth .app,body.empty .app{padding-right:0!important}
 .login{max-width:400px;margin:32px auto;padding:0 16px}
 .login .card{padding:24px}
 .login h2{margin:0 0 4px;font-size:22px}
@@ -11,5 +13,9 @@ body.noauth .demo,body.noauth main,body.noauth nav,body.noauth .fab,body.noauth 
 .login .err{color:var(--bad);min-height:22px;margin-top:10px;font-size:14px}
 .login .btn{width:100%;margin-top:14px}
 .emptyMsg{max-width:440px;margin:40px auto;padding:0 16px;text-align:center}
-#acctBox .it{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.rejbar{background:light-dark(#fff4dc,#3a2c08);color:var(--ink);padding:8px 16px;font-size:14px}
+.emptyMsg .card{padding:20px}
+#acctBox .it{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#acctBox .steps{margin:0 0 10px;padding-inline-start:20px;line-height:1.7}
+.rejbar{background:light-dark(#fff4dc,#3a2c08);color:var(--ink);padding:10px 16px;font-size:14px;line-height:1.6}
+.rejbar ul{margin:4px 0;padding-inline-start:20px}.rejbar .btns{display:flex;gap:16px;margin-top:4px}
+#srvLog details.more{margin-top:4px;font-weight:400}
