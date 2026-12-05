@@ -12,3 +12,4 @@ body.noauth .demo,body.noauth main,body.noauth nav,body.noauth .fab,body.noauth 
 .login .btn{width:100%;margin-top:14px}
 .emptyMsg{max-width:440px;margin:40px auto;padding:0 16px;text-align:center}
 #acctBox .it{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rejbar{background:light-dark(#fff4dc,#3a2c08);color:var(--ink);padding:8px 16px;font-size:14px}

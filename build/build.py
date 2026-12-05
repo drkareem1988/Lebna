@@ -34,6 +34,7 @@ i = src.index('<p class="sample">'); j = src.index('</p>', i) + 4
 rep(src[i:j], login)
 # 3) مكان حسابات الشركاء
 rep('<div id="pList" class="mcol"></div>', '<div id="pList" class="mcol"></div>\n      <div class="card mgr" id="acctBox" hidden></div>')
+rep('<div class="card list" id="log"></div>', '<div class="card list" id="log"></div>\n      <div class="card" id="srvLog"></div>')
 # 4) أرقام تعريف مش بتتكرر بعد إعادة التحميل
 rep('let seq=100;const nid=p=>p+(seq++);', 'let seq=0;const nid=p=>p+Date.now().toString(36)+(seq++).toString(36)+Math.random().toString(36).slice(2,5);')
 # 5) السجل: الشريك اللي عمل الحاجة ووقتها الحقيقي
